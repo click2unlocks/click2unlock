@@ -54,7 +54,6 @@
       overflow-x: hidden;
     }
 
-    /* Navbar */
     header {
       position: sticky;
       top: 0;
@@ -152,7 +151,6 @@
       display: none;
     }
 
-    /* Mobile Drawer */
     .mobile-menu {
       display: none;
       position: fixed;
@@ -188,14 +186,12 @@
       color: var(--primary);
     }
 
-    /* Main Container */
     .container {
       max-width: 820px;
       margin: 0 auto;
       padding: 32px 20px 60px;
     }
 
-    /* Generator Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -243,7 +239,6 @@
       margin-bottom: 24px;
     }
 
-    /* Action Pills */
     .action-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -280,7 +275,6 @@
       box-shadow: none;
     }
 
-    /* Dark Switch Bar */
     .theme-bar {
       display: flex;
       align-items: center;
@@ -335,7 +329,6 @@
       transform: translateX(22px);
     }
 
-    /* Form Inputs */
     .inputs-stack {
       display: flex;
       flex-direction: column;
@@ -377,19 +370,6 @@
       outline: none;
     }
 
-    .remove-input {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 6px;
-      font-size: 1rem;
-    }
-
-    .remove-input:hover {
-      color: var(--primary);
-    }
-
     .btn-primary {
       width: 100%;
       padding: 15px 24px;
@@ -413,7 +393,6 @@
       box-shadow: 0 12px 24px var(--primary-glow);
     }
 
-    /* Section Headings */
     .section {
       margin-top: 56px;
     }
@@ -434,7 +413,6 @@
       font-size: 0.95rem;
     }
 
-    /* Steps Grid */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -490,7 +468,6 @@
       color: var(--text-muted);
     }
 
-    /* CTA Banner */
     .cta-banner {
       margin-top: 56px;
       background: var(--gradient);
@@ -531,7 +508,6 @@
       color: var(--primary);
     }
 
-    /* FAQ Accordion */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -583,7 +559,6 @@
       padding: 0 20px 18px 44px;
     }
 
-    /* Contact Form */
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -615,7 +590,6 @@
       resize: vertical;
     }
 
-    /* Unlock View (Halaman saat link dibuka) */
     .unlock-box {
       text-align: center;
     }
@@ -682,7 +656,6 @@
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -767,7 +740,6 @@
       cursor: pointer;
     }
 
-    /* Footer */
     footer {
       background: #09090b;
       color: #f8fafc;
@@ -833,7 +805,6 @@
       z-index: 90;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -871,7 +842,6 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
   <header>
     <div class="nav-container">
       <a href="?" class="brand">
@@ -908,7 +878,6 @@
 
   <main class="container" id="home">
 
-    <!-- VIEW 1: GENERATOR UTAMA -->
     <div id="generatorView">
       <div class="card" id="createlinks">
         <div class="badge-banner">
@@ -918,7 +887,6 @@
         <h1 class="hero-title">Kunci Link & Tingkatkan Engagement</h1>
         <p class="hero-sub">Pilih syarat aksi di bawah ini sebelum pengunjung bisa membuka link atau file tujuan Anda.</p>
 
-        <!-- Pilihan Aksi Sosial -->
         <div class="action-grid" id="actionButtons">
           <button type="button" class="action-pill active" data-type="sub" data-label="Subscribe YouTube" data-icon="fa-brands fa-youtube" data-placeholder="Masukkan URL Channel YouTube">
             <i class="fa-solid fa-minus"></i> Subscribe
@@ -952,7 +920,6 @@
           </button>
         </div>
 
-        <!-- Dark Template Switch -->
         <div class="theme-bar">
           <span>Dark Template</span>
           <label class="switch">
@@ -961,7 +928,6 @@
           </label>
         </div>
 
-        <!-- Dynamic Inputs -->
         <form id="generateForm">
           <div class="inputs-stack" id="dynamicInputs">
             <div class="input-group" data-field="sub">
@@ -983,7 +949,6 @@
         </form>
       </div>
 
-      <!-- HOW IT WORKS -->
       <section class="section" id="howitworks">
         <div class="section-header">
           <h2>How It Works</h2>
@@ -1020,7 +985,6 @@
         </div>
       </section>
 
-      <!-- CTA BANNER -->
       <div class="cta-banner">
         <h2>Tingkatkan Subscriber dengan click2unlock</h2>
         <p>Kunci link download script, aplikasi, atau konten eksklusif Anda agar pertumbuhan channel makin cepat!</p>
@@ -1029,7 +993,6 @@
         </a>
       </div>
 
-      <!-- FAQ -->
       <section class="section" id="faq">
         <div class="section-header">
           <h2>Frequently Asked Questions</h2>
@@ -1075,7 +1038,6 @@
         </div>
       </section>
 
-      <!-- CONTACT US (TERHUBUNG KE BOT TELEGRAM ADMIN) -->
       <section class="section" id="contact">
         <div class="section-header">
           <h2>Contact Us</h2>
@@ -1097,7 +1059,6 @@
       </section>
     </div>
 
-    <!-- VIEW 2: HALAMAN UNLOCK LINK (TAMPIL OTOMATIS SAAT LINK DIBUKA) -->
     <div id="unlockView" style="display: none;">
       <div class="card unlock-box">
         <div class="badge-banner">
@@ -1130,7 +1091,6 @@
 
   </main>
 
-  <!-- MODAL HASIL GENERATE LINK -->
   <div class="modal-backdrop" id="resultModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -1138,7 +1098,7 @@
         <button class="close-modal" id="closeModalBtn">&times;</button>
       </div>
       <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
-        Link Anda berhasil dibuat dengan format domain kustom:
+        Link pendek Anda berhasil dibuat:
       </p>
       <div class="generated-url-box" id="generatedUrlDisplay">https://click2unlock.com/xxxxx</div>
 
@@ -1153,7 +1113,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
       <div class="footer-grid">
@@ -1192,26 +1151,20 @@
   <div class="toast" id="toast">Tersalin ke clipboard!</div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI DOMAIN & BOT TELEGRAM ADMIN (SILAKAN ISI SESUAI PUNYA ANDA)
-    // =========================================================================
     const CONFIG = {
-      CUSTOM_DOMAIN: "https://click2unlocks.vercel.app", // Ganti dengan domain hosting Anda jika sudah aktif
-      USE_LIVE_DOMAIN_FOR_TESTING: false, // Ubah ke true jika sudah di-upload ke domain click2unlock.com
-      TELEGRAM_BOT_TOKEN: "9164670785:AAF9q9H77OvCNj2FNcNeZ1hxmW6_Ax7OVWo", // Contoh: 7123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw
-      TELEGRAM_ADMIN_ID: "6045881406" // Contoh: 1234567890
+      CUSTOM_DOMAIN: "https://click2unlocks.vercel.app",
+      USE_CURRENT_ORIGIN: true,
+      TELEGRAM_BOT_TOKEN: "9164670785:AAF9q9H77OvCNj2FNcNeZ1hxmW6_Ax7OVWo",
+      TELEGRAM_ADMIN_ID: "6045881406"
     };
-    // =========================================================================
 
-    // Helper Toast
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3000);
+      setTimeout(() => toast.classList.remove("show"), 3500);
     }
 
-    // Theme Management
     const darkSwitch = document.getElementById("darkSwitch");
     const headerThemeBtn = document.getElementById("headerThemeBtn");
 
@@ -1229,7 +1182,6 @@
     darkSwitch.addEventListener("change", (e) => setDarkMode(e.target.checked));
     headerThemeBtn.addEventListener("click", () => setDarkMode(!document.body.classList.contains("dark")));
 
-    // Mobile Menu
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
     menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
@@ -1237,14 +1189,12 @@
       a.addEventListener("click", () => mobileMenu.classList.remove("open"));
     });
 
-    // FAQ Accordion
     document.querySelectorAll(".faq-question").forEach(btn => {
       btn.addEventListener("click", () => {
         btn.parentElement.classList.toggle("open");
       });
     });
 
-    // Dynamic Action Pills
     const actionButtons = document.querySelectorAll(".action-pill");
     const dynamicInputs = document.getElementById("dynamicInputs");
 
@@ -1279,8 +1229,7 @@
       });
     });
 
-    // Encode & Decode Data ke Kode Pendek (xxxxx)
-    function generateShortId(length = 6) {
+    function generateShortId(length = 5) {
       const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
       let res = "";
       for (let i = 0; i < length; i++) {
@@ -1289,26 +1238,6 @@
       return res;
     }
 
-    function encodePayload(obj) {
-      const json = JSON.stringify(obj);
-      return btoa(unescape(encodeURIComponent(json)))
-        .replace(/\+/g, "-")
-        .replace(/\//g, "_")
-        .replace(/=+$/, "");
-    }
-
-    function decodePayload(str) {
-      try {
-        let base64 = str.replace(/-/g, "+").replace(/_/g, "/");
-        while (base64.length % 4) base64 += "=";
-        const json = decodeURIComponent(escape(atob(base64)));
-        return JSON.parse(json);
-      } catch (e) {
-        return null;
-      }
-    }
-
-    // Generate Link Submit
     const generateForm = document.getElementById("generateForm");
     const resultModal = document.getElementById("resultModal");
     const generatedUrlDisplay = document.getElementById("generatedUrlDisplay");
@@ -1335,22 +1264,17 @@
       if (!tasks.length || !dest) return;
 
       const shortCode = generateShortId(5);
-      const payload = encodePayload({ t: tasks, d: dest });
-
-      // Simpan juga di localStorage untuk akses cepat di browser yang sama
       localStorage.setItem("c2u_link_" + shortCode, JSON.stringify({ t: tasks, d: dest }));
 
-      // Format URL: click2unlock.com/xxxxx?data=... (agar tetap jalan tanpa backend server)
-      const baseDomain = CONFIG.USE_LIVE_DOMAIN_FOR_TESTING
+      const baseDomain = CONFIG.USE_CURRENT_ORIGIN && window.location.origin.startsWith("http")
         ? window.location.origin
         : CONFIG.CUSTOM_DOMAIN;
 
-      currentGeneratedLink = `${baseDomain}/${shortCode}?unlock=${payload}`;
+      currentGeneratedLink = `${baseDomain}/${shortCode}`;
       generatedUrlDisplay.textContent = currentGeneratedLink;
       resultModal.classList.add("show");
     });
 
-    // Copy & Modal Controls
     document.getElementById("copyUrlBtn").addEventListener("click", () => {
       navigator.clipboard.writeText(currentGeneratedLink).then(() => {
         showToast("Link berhasil disalin!");
@@ -1366,7 +1290,6 @@
       generateForm.reset();
     });
 
-    // Contact Us -> Kirim ke Telegram Bot Admin
     const telegramContactForm = document.getElementById("telegramContactForm");
     telegramContactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1377,8 +1300,16 @@
       const message = document.getElementById("contactMessage").value.trim();
       const btn = document.getElementById("sendContactBtn");
 
-      if (CONFIG.TELEGRAM_BOT_TOKEN.includes("ISI_TOKEN") || CONFIG.TELEGRAM_ADMIN_ID.includes("ISI_ID")) {
+      const token = CONFIG.TELEGRAM_BOT_TOKEN.trim();
+      const chatId = String(CONFIG.TELEGRAM_ADMIN_ID).trim();
+
+      if (!token || token.includes("ISI_TOKEN") || !chatId || chatId.includes("ISI_ID")) {
         showToast("Harap isi Token Bot & ID Admin di dalam script CONFIG!");
+        return;
+      }
+
+      if (!/^-?\d+$/.test(chatId)) {
+        showToast("ID Admin harus berupa angka (bukan @username). Cek di @userinfobot.");
         return;
       }
 
@@ -1386,20 +1317,19 @@
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
 
       const text =
-        `📩 *PESAN BARU - click2unlock LêntzxGovñ*\n\n` +
-        `👤 *Nama:* ${name}\n` +
-        `🔗 *Kontak:* ${user}\n` +
-        `📌 *Subjek:* ${subject}\n` +
-        `💬 *Pesan:*\n${message}`;
+        `📩 PESAN BARU - click2unlock LêntzxGovñ\n\n` +
+        `👤 Nama: ${name}\n` +
+        `🔗 Kontak: ${user}\n` +
+        `📌 Subjek: ${subject}\n` +
+        `💬 Pesan:\n${message}`;
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            chat_id: CONFIG.TELEGRAM_ADMIN_ID,
-            text: text,
-            parse_mode: "Markdown"
+            chat_id: chatId,
+            text: text
           })
         });
 
@@ -1407,6 +1337,8 @@
         if (data.ok) {
           showToast("Pesan berhasil terkirim ke Telegram Admin!");
           telegramContactForm.reset();
+        } else if (data.description && data.description.includes("chat not found")) {
+          showToast("Chat not found: pastikan Anda sudah klik /start di bot & ID angka benar.");
         } else {
           showToast("Gagal mengirim: " + (data.description || "Cek Token/ID Admin"));
         }
@@ -1418,26 +1350,22 @@
       }
     });
 
-    // =========================================================================
-    // ROUTER HALAMAN UNLOCK (MENDETEKSI /xxxxx ATAU ?unlock=...)
-    // =========================================================================
     function checkUnlockMode() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const unlockParam = urlParams.get("unlock");
       const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      if (!pathSlug || pathSlug === "index.html") return;
+
+      const saved = localStorage.getItem("c2u_link_" + pathSlug);
+      if (!saved) return;
 
       let linkData = null;
-
-      if (unlockParam) {
-        linkData = decodePayload(unlockParam);
-      } else if (pathSlug && pathSlug !== "index.html") {
-        const saved = localStorage.getItem("c2u_link_" + pathSlug);
-        if (saved) linkData = JSON.parse(saved);
+      try {
+        linkData = JSON.parse(saved);
+      } catch (e) {
+        return;
       }
 
       if (!linkData || !linkData.t || !linkData.d) return;
 
-      // Aktifkan Tampilan Unlock
       document.getElementById("generatorView").style.display = "none";
       document.getElementById("unlockView").style.display = "block";
 

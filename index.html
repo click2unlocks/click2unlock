@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>click2unlock - LêntzxGovñ | Social Link Locker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://challenges.cloudflare.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="./env.js"></script>
   <style>
     :root {
       --primary: #dc2626;
@@ -348,6 +350,77 @@
       outline: none;
     }
 
+    .captcha-wrapper {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .fallback-captcha-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .captcha-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .captcha-check-btn.verified {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.12);
+      color: #16a34a;
+    }
+
+    .ad-slot-card {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 22px 0;
+      text-align: center;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ad-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .ad-placeholder-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
     .btn-primary {
       width: 100%;
       padding: 15px 24px;
@@ -549,7 +622,6 @@
 
     textarea.form-control { min-height: 120px; resize: vertical; }
 
-    /* Unlock View */
     .unlock-box { text-align: center; }
     .task-list { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
 
@@ -608,7 +680,6 @@
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
     }
 
-    /* Admin Dashboard Styles */
     .admin-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -637,6 +708,35 @@
       font-weight: 600;
       margin-top: 4px;
     }
+
+    .admin-section-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .admin-section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .toggle-row:last-of-type { border-bottom: none; margin-bottom: 12px; }
 
     .admin-toolbar {
       display: flex;
@@ -731,7 +831,6 @@
       cursor: pointer;
     }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -923,9 +1022,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="adminNavBtn" title="Admin Panel">
-          <i class="fa-solid fa-user-shield"></i>
-        </button>
         <button class="icon-btn" id="headerThemeBtn" title="Ganti Tema">
           <i class="fa-solid fa-moon"></i>
         </button>
@@ -941,13 +1037,12 @@
       <a href="#createlinks" onclick="showPublicHome()">Create Links</a>
       <a href="#faq" onclick="showPublicHome()">FAQ</a>
       <a href="#contact" onclick="showPublicHome()">Contact</a>
-      <a href="#admin" id="mobileAdminLink"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+      <a href="#agentsadmin" id="mobileAdminLink">Agents Admin</a>
     </div>
   </header>
 
   <main class="container" id="home">
 
-    <!-- VIEW 1: PUBLIC GENERATOR -->
     <div id="generatorView">
       <div class="card" id="createlinks">
         <div class="badge-banner">
@@ -1013,10 +1108,30 @@
             </div>
           </div>
 
+          <div class="captcha-wrapper" id="genCaptchaWrapper">
+            <div id="genTurnstileWidget"></div>
+            <div class="fallback-captcha-box" id="genFallbackCaptcha">
+              <button type="button" class="captcha-check-btn" id="genFallbackBtn">
+                <i class="fa-regular fa-square" id="genFallbackIcon"></i>
+                <span>Saya bukan robot (Verifikasi Captcha)</span>
+              </button>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">
+                Isi TURNSTILE_SITE_KEY di env.js untuk mode Cloudflare penuh
+              </span>
+            </div>
+          </div>
+
           <button type="submit" class="btn-primary" id="generateSubmitBtn">
             <i class="fa-solid fa-rocket"></i> Generate Link
           </button>
         </form>
+      </div>
+
+      <div class="ad-slot-card" id="homeBannerAdSlot">
+        <div class="ad-label">Advertisement</div>
+        <div id="homeBannerAdContainer">
+          <p class="ad-placeholder-note">Slot Iklan Adsterra siap — isi ADSTERRA_BANNER_CODE di env.js atau menu Agents Admin.</p>
+        </div>
       </div>
 
       <section class="section" id="howitworks">
@@ -1120,7 +1235,6 @@
       </section>
     </div>
 
-    <!-- VIEW 2: UNLOCK LINK PAGE -->
     <div id="unlockView" style="display: none;">
       <div class="card unlock-box">
         <div class="badge-banner">
@@ -1128,9 +1242,20 @@
         </div>
 
         <h1 class="hero-title">Unlock Link</h1>
-        <p class="hero-sub">Selesaikan semua tugas di bawah ini satu per satu untuk membuka tombol tujuan.</p>
+        <p class="hero-sub">Selesaikan semua tugas dan verifikasi captcha di bawah ini untuk membuka tombol tujuan.</p>
 
         <div class="task-list" id="unlockTasksContainer"></div>
+
+        <div class="captcha-wrapper" id="unlockCaptchaWrapper">
+          <div id="unlockTurnstileWidget"></div>
+          <div class="fallback-captcha-box" id="unlockFallbackCaptcha">
+            <button type="button" class="captcha-check-btn" id="unlockFallbackBtn">
+              <i class="fa-regular fa-square" id="unlockFallbackIcon"></i>
+              <span>Verifikasi Captcha Manusia</span>
+            </button>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Anti-Bot Verification</span>
+          </div>
+        </div>
 
         <div class="progress-text" id="progressText">unlock progress 0/1</div>
 
@@ -1140,16 +1265,22 @@
           <span><i class="fa-solid fa-link"></i></span>
         </button>
       </div>
+
+      <div class="ad-slot-card" id="unlockBannerAdSlot">
+        <div class="ad-label">Sponsored Link</div>
+        <div id="unlockBannerAdContainer">
+          <p class="ad-placeholder-note">Slot Iklan Adsterra di halaman Unlock Link.</p>
+        </div>
+      </div>
     </div>
 
-    <!-- VIEW 3: ADMIN LOGIN -->
     <div id="adminLoginView" style="display: none;">
       <div class="card" style="max-width: 460px; margin: 20px auto;">
         <div class="badge-banner">
           <i class="fa-solid fa-shield-halved"></i> Restricted Area - LêntzxGovñ
         </div>
-        <h1 class="hero-title">Admin Login</h1>
-        <p class="hero-sub">Masukkan username dan password admin untuk melihat daftar semua link yang dikunci.</p>
+        <h1 class="hero-title">Agents Admin Login</h1>
+        <p class="hero-sub">Masukkan username dan password admin untuk melihat daftar link, captcha, dan iklan Adsterra.</p>
 
         <form id="adminLoginForm" novalidate>
           <input type="text" class="form-control" id="adminUsernameInput" placeholder="Username Admin" autocomplete="username" />
@@ -1166,13 +1297,12 @@
       </div>
     </div>
 
-    <!-- VIEW 4: ADMIN DASHBOARD -->
     <div id="adminDashboardView" style="display: none;">
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
           <div>
             <div class="badge-banner" style="margin-bottom: 8px;">
-              <i class="fa-solid fa-user-shield"></i> Admin Control Panel
+              <i class="fa-solid fa-user-shield"></i> Agents Admin Control Panel
             </div>
             <h1 class="hero-title" style="margin-bottom: 0;">Dashboard click2unlock</h1>
           </div>
@@ -1199,6 +1329,42 @@
             <div class="stat-num" id="statStorageMode">Lokal</div>
             <div class="stat-label">Mode Database</div>
           </div>
+        </div>
+
+        <div class="admin-section-box">
+          <div class="admin-section-title">
+            <i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Pengaturan Captcha & Iklan Adsterra
+          </div>
+
+          <div class="toggle-row">
+            <span>Aktifkan Captcha (Generator & Unlock)</span>
+            <label class="switch">
+              <input type="checkbox" id="adminCaptchaToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <span>Aktifkan Slot Iklan Adsterra</span>
+            <label class="switch">
+              <input type="checkbox" id="adminAdsToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+            Cloudflare Turnstile Site Key (Gratis)
+          </label>
+          <input type="text" class="form-control" id="adminTurnstileKeyInput" placeholder="Contoh: 0x4AAAAAAA..." />
+
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+            Kode Script Banner Adsterra (HTML / Script)
+          </label>
+          <textarea class="form-control" id="adminAdBannerInput" placeholder="Tempel kode script Banner Adsterra di sini..."></textarea>
+
+          <button type="button" class="btn-primary" id="saveAdminSettingsBtn">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan Captcha & Iklan
+          </button>
         </div>
 
         <div class="admin-toolbar">
@@ -1255,7 +1421,7 @@
             <li><a href="#howitworks" onclick="showPublicHome()"><i class="fa-solid fa-chevron-right"></i> How It Works</a></li>
             <li><a href="#createlinks" onclick="showPublicHome()"><i class="fa-solid fa-chevron-right"></i> Create Links</a></li>
             <li><a href="#faq" onclick="showPublicHome()"><i class="fa-solid fa-chevron-right"></i> FAQ</a></li>
-            <li><a href="#admin" onclick="openAdminPanel()"><i class="fa-solid fa-chevron-right"></i> Admin Login</a></li>
+            <li><a href="#agentsadmin" onclick="openAdminPanel()"><i class="fa-solid fa-chevron-right"></i> Agents Admin</a></li>
           </ul>
         </div>
       </div>
@@ -1272,28 +1438,24 @@
 
   <div class="toast" id="toast">Tersalin ke clipboard!</div>
 
+  <div id="adsterraSocialBarContainer"></div>
+
   <script>
-    // =========================================================================
-    // KONFIGURASI ADMIN, DATABASE & TELEGRAM
-    // =========================================================================
+    const ENV = window.ENV_CONFIG || {};
     const CONFIG = {
-      CUSTOM_DOMAIN: "https://click2unlocks.vercel.app",
-      USE_CURRENT_ORIGIN: true,
-
-      // LOGIN ADMIN (Silakan ganti username & password sesuai keinginan)
-      ADMIN_USERNAME: "lentzxgov",
-      ADMIN_PASSWORD: "admin#lentzx123",
-
-      // OPSIONAL DATABASE ONLINE (Firebase Realtime Database URL tanpa tanda / di akhir)
-      // Contoh: "https://click2unlock-default-rtdb.asia-southeast1.firebasedatabase.app"
-      // Jika diisi, link bisa dibuka di SEMUA HP & semua link pengunjung masuk ke Dashboard Admin!
-      FIREBASE_DB_URL: "https://click2unlocks-lentzx-default-rtdb.firebaseio.com/",
-
-      // BOT TELEGRAM CONTACT US
-      TELEGRAM_BOT_TOKEN: "9164670785:AAF9q9H77OvCNj2FNcNeZ1hxmW6_Ax7OVWo",
-      TELEGRAM_ADMIN_ID: "6045881406"
+      CUSTOM_DOMAIN: ENV.CUSTOM_DOMAIN || "https://click2unlock.com",
+      USE_CURRENT_ORIGIN: ENV.USE_CURRENT_ORIGIN !== false,
+      ADMIN_USERNAME: ENV.ADMIN_USERNAME || "lentzxgov",
+      ADMIN_PASSWORD: ENV.ADMIN_PASSWORD || "admin123",
+      FIREBASE_DB_URL: ENV.FIREBASE_DB_URL || "",
+      TELEGRAM_BOT_TOKEN: ENV.TELEGRAM_BOT_TOKEN || "",
+      TELEGRAM_ADMIN_ID: ENV.TELEGRAM_ADMIN_ID || "",
+      TURNSTILE_SITE_KEY: ENV.TURNSTILE_SITE_KEY || "",
+      CAPTCHA_ENABLED: ENV.CAPTCHA_ENABLED !== false,
+      ADS_ENABLED: ENV.ADS_ENABLED !== false,
+      ADSTERRA_BANNER_CODE: ENV.ADSTERRA_BANNER_CODE || "",
+      ADSTERRA_SOCIAL_BAR_CODE: ENV.ADSTERRA_SOCIAL_BAR_CODE || ""
     };
-    // =========================================================================
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
@@ -1315,7 +1477,149 @@
         : CONFIG.CUSTOM_DOMAIN;
     }
 
-    // View Switcher
+    function getRuntimeConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("c2u_runtime_cfg") || "{}");
+        return {
+          captchaEnabled: typeof saved.captchaEnabled === "boolean" ? saved.captchaEnabled : CONFIG.CAPTCHA_ENABLED,
+          adsEnabled: typeof saved.adsEnabled === "boolean" ? saved.adsEnabled : CONFIG.ADS_ENABLED,
+          turnstileSiteKey: typeof saved.turnstileSiteKey === "string" ? saved.turnstileSiteKey : CONFIG.TURNSTILE_SITE_KEY,
+          adBannerCode: typeof saved.adBannerCode === "string" ? saved.adBannerCode : CONFIG.ADSTERRA_BANNER_CODE
+        };
+      } catch (e) {
+        return {
+          captchaEnabled: CONFIG.CAPTCHA_ENABLED,
+          adsEnabled: CONFIG.ADS_ENABLED,
+          turnstileSiteKey: CONFIG.TURNSTILE_SITE_KEY,
+          adBannerCode: CONFIG.ADSTERRA_BANNER_CODE
+        };
+      }
+    }
+
+    function injectHtmlWithScripts(container, htmlCode) {
+      if (!container) return;
+      container.innerHTML = "";
+      if (!htmlCode || !htmlCode.trim()) return;
+
+      const temp = document.createElement("div");
+      temp.innerHTML = htmlCode;
+
+      Array.from(temp.childNodes).forEach(node => {
+        if (node.tagName === "SCRIPT") {
+          const s = document.createElement("script");
+          Array.from(node.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+          s.text = node.text;
+          container.appendChild(s);
+        } else {
+          container.appendChild(node.cloneNode(true));
+        }
+      });
+    }
+
+    let genCaptchaVerified = false;
+    let unlockCaptchaVerified = false;
+
+    function applyAdsAndCaptchaUI() {
+      const cfg = getRuntimeConfig();
+
+      const homeSlot = document.getElementById("homeBannerAdSlot");
+      const unlockSlot = document.getElementById("unlockBannerAdSlot");
+      const homeContainer = document.getElementById("homeBannerAdContainer");
+      const unlockContainer = document.getElementById("unlockBannerAdContainer");
+
+      if (!cfg.adsEnabled) {
+        if (homeSlot) homeSlot.style.display = "none";
+        if (unlockSlot) unlockSlot.style.display = "none";
+      } else {
+        if (homeSlot) homeSlot.style.display = "flex";
+        if (unlockSlot) unlockSlot.style.display = "flex";
+        if (cfg.adBannerCode && cfg.adBannerCode.trim()) {
+          injectHtmlWithScripts(homeContainer, cfg.adBannerCode);
+          injectHtmlWithScripts(unlockContainer, cfg.adBannerCode);
+        } else if (homeContainer && unlockContainer) {
+          homeContainer.innerHTML = `<p class="ad-placeholder-note">Slot Iklan Adsterra siap — isi ADSTERRA_BANNER_CODE di env.js atau menu Agents Admin.</p>`;
+          unlockContainer.innerHTML = `<p class="ad-placeholder-note">Slot Iklan Adsterra siap di halaman Unlock Link.</p>`;
+        }
+      }
+
+      const genCapWrapper = document.getElementById("genCaptchaWrapper");
+      const unlockCapWrapper = document.getElementById("unlockCaptchaWrapper");
+      const genFallback = document.getElementById("genFallbackCaptcha");
+      const unlockFallback = document.getElementById("unlockFallbackCaptcha");
+      const genWidget = document.getElementById("genTurnstileWidget");
+      const unlockWidget = document.getElementById("unlockTurnstileWidget");
+
+      if (!cfg.captchaEnabled) {
+        genCaptchaVerified = true;
+        unlockCaptchaVerified = true;
+        if (genCapWrapper) genCapWrapper.style.display = "none";
+        if (unlockCapWrapper) unlockCapWrapper.style.display = "none";
+        return;
+      }
+
+      if (genCapWrapper) genCapWrapper.style.display = "flex";
+      if (unlockCapWrapper) unlockCapWrapper.style.display = "flex";
+
+      if (cfg.turnstileSiteKey && cfg.turnstileSiteKey.trim() && window.turnstile) {
+        if (genFallback) genFallback.style.display = "none";
+        if (unlockFallback) unlockFallback.style.display = "none";
+        genCaptchaVerified = false;
+        unlockCaptchaVerified = false;
+
+        try {
+          if (genWidget && !genWidget.dataset.rendered) {
+            genWidget.dataset.rendered = "1";
+            window.turnstile.render("#genTurnstileWidget", {
+              sitekey: cfg.turnstileSiteKey.trim(),
+              callback: function () { genCaptchaVerified = true; },
+              "expired-callback": function () { genCaptchaVerified = false; }
+            });
+          }
+          if (unlockWidget && !unlockWidget.dataset.rendered) {
+            unlockWidget.dataset.rendered = "1";
+            window.turnstile.render("#unlockTurnstileWidget", {
+              sitekey: cfg.turnstileSiteKey.trim(),
+              callback: function () {
+                unlockCaptchaVerified = true;
+                if (typeof window.__c2uSyncUnlockBtn === "function") window.__c2uSyncUnlockBtn();
+              },
+              "expired-callback": function () {
+                unlockCaptchaVerified = false;
+                if (typeof window.__c2uSyncUnlockBtn === "function") window.__c2uSyncUnlockBtn();
+              }
+            });
+          }
+        } catch (e) {
+          if (genFallback) genFallback.style.display = "flex";
+          if (unlockFallback) unlockFallback.style.display = "flex";
+        }
+      } else {
+        if (genFallback) genFallback.style.display = "flex";
+        if (unlockFallback) unlockFallback.style.display = "flex";
+      }
+    }
+
+    document.getElementById("genFallbackBtn").addEventListener("click", () => {
+      genCaptchaVerified = !genCaptchaVerified;
+      const btn = document.getElementById("genFallbackBtn");
+      const icon = document.getElementById("genFallbackIcon");
+      btn.classList.toggle("verified", genCaptchaVerified);
+      icon.className = genCaptchaVerified ? "fa-solid fa-square-check" : "fa-regular fa-square";
+    });
+
+    document.getElementById("unlockFallbackBtn").addEventListener("click", () => {
+      unlockCaptchaVerified = !unlockCaptchaVerified;
+      const btn = document.getElementById("unlockFallbackBtn");
+      const icon = document.getElementById("unlockFallbackIcon");
+      btn.classList.toggle("verified", unlockCaptchaVerified);
+      icon.className = unlockCaptchaVerified ? "fa-solid fa-square-check" : "fa-regular fa-square";
+      if (typeof window.__c2uSyncUnlockBtn === "function") window.__c2uSyncUnlockBtn();
+    });
+
+    if (CONFIG.ADS_ENABLED && CONFIG.ADSTERRA_SOCIAL_BAR_CODE && CONFIG.ADSTERRA_SOCIAL_BAR_CODE.trim()) {
+      injectHtmlWithScripts(document.getElementById("adsterraSocialBarContainer"), CONFIG.ADSTERRA_SOCIAL_BAR_CODE);
+    }
+
     function hideAllViews() {
       document.getElementById("generatorView").style.display = "none";
       document.getElementById("unlockView").style.display = "none";
@@ -1326,13 +1630,17 @@
     function showPublicHome() {
       hideAllViews();
       document.getElementById("generatorView").style.display = "block";
-      if (window.location.hash === "#admin") {
+      if (window.location.hash === "#agentsadmin") {
         history.replaceState(null, "", window.location.pathname);
       }
+      applyAdsAndCaptchaUI();
     }
 
     function openAdminPanel() {
       hideAllViews();
+      if (window.location.hash !== "#agentsadmin") {
+        history.replaceState(null, "", window.location.pathname + "#agentsadmin");
+      }
       const isLoggedIn = sessionStorage.getItem("c2u_admin_auth") === "1";
       if (isLoggedIn) {
         document.getElementById("adminDashboardView").style.display = "block";
@@ -1343,14 +1651,18 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("adminNavBtn").addEventListener("click", openAdminPanel);
     document.getElementById("mobileAdminLink").addEventListener("click", (e) => {
       e.preventDefault();
       document.getElementById("mobileMenu").classList.remove("open");
       openAdminPanel();
     });
 
-    // Storage Layer (Firebase Cloud + LocalStorage Fallback)
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#agentsadmin") {
+        openAdminPanel();
+      }
+    });
+
     const hasCloudDb = () => Boolean(CONFIG.FIREBASE_DB_URL && CONFIG.FIREBASE_DB_URL.startsWith("http"));
 
     async function saveLinkData(code, payload) {
@@ -1443,7 +1755,6 @@
       }
     }
 
-    // Theme Management
     const darkSwitch = document.getElementById("darkSwitch");
     const headerThemeBtn = document.getElementById("headerThemeBtn");
 
@@ -1460,7 +1771,6 @@
     darkSwitch.addEventListener("change", (e) => setDarkMode(e.target.checked));
     headerThemeBtn.addEventListener("click", () => setDarkMode(!document.body.classList.contains("dark")));
 
-    // Mobile Menu & FAQ
     const menuToggle = document.getElementById("menuToggle");
     const mobileMenu = document.getElementById("mobileMenu");
     menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
@@ -1469,7 +1779,6 @@
       btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
     });
 
-    // Dynamic Action Pills
     const actionButtons = document.querySelectorAll(".action-pill");
     const dynamicInputs = document.getElementById("dynamicInputs");
 
@@ -1513,7 +1822,6 @@
       return res;
     }
 
-    // Generate Link Submit
     const generateForm = document.getElementById("generateForm");
     const resultModal = document.getElementById("resultModal");
     const generatedUrlDisplay = document.getElementById("generatedUrlDisplay");
@@ -1521,6 +1829,12 @@
 
     generateForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      const cfg = getRuntimeConfig();
+      if (cfg.captchaEnabled && !genCaptchaVerified) {
+        showToast("Selesaikan verifikasi captcha terlebih dahulu!");
+        return;
+      }
 
       const tasks = [];
       dynamicInputs.querySelectorAll(".input-group").forEach(group => {
@@ -1567,9 +1881,18 @@
     document.getElementById("newUrlBtn").addEventListener("click", () => {
       resultModal.classList.remove("show");
       generateForm.reset();
+      genCaptchaVerified = false;
+      const btn = document.getElementById("genFallbackBtn");
+      const icon = document.getElementById("genFallbackIcon");
+      if (btn && icon) {
+        btn.classList.remove("verified");
+        icon.className = "fa-regular fa-square";
+      }
+      if (window.turnstile && document.getElementById("genTurnstileWidget").dataset.rendered) {
+        try { window.turnstile.reset("#genTurnstileWidget"); } catch (e) {}
+      }
     });
 
-    // Contact Us -> Telegram
     const telegramContactForm = document.getElementById("telegramContactForm");
     telegramContactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1583,13 +1906,13 @@
       const token = CONFIG.TELEGRAM_BOT_TOKEN.trim();
       const chatId = String(CONFIG.TELEGRAM_ADMIN_ID).trim();
 
-      if (!token || token.includes("ISI_TOKEN") || !chatId || chatId.includes("ISI_ID")) {
-        showToast("Harap isi Token Bot & ID Admin di dalam script CONFIG!");
+      if (!token || !chatId) {
+        showToast("Isi TELEGRAM_BOT_TOKEN & TELEGRAM_ADMIN_ID di env.js!");
         return;
       }
 
       if (!/^-?\d+$/.test(chatId)) {
-        showToast("ID Admin harus berupa angka (bukan @username).");
+        showToast("TELEGRAM_ADMIN_ID harus berupa angka.");
         return;
       }
 
@@ -1624,9 +1947,6 @@
       }
     });
 
-    // =========================================================================
-    // ADMIN LOGIN & DASHBOARD LOGIC
-    // =========================================================================
     let cachedAdminLinks = [];
 
     document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
@@ -1636,7 +1956,7 @@
 
       if (u === CONFIG.ADMIN_USERNAME && p === CONFIG.ADMIN_PASSWORD) {
         sessionStorage.setItem("c2u_admin_auth", "1");
-        showToast("Login Admin berhasil!");
+        showToast("Login Agents Admin berhasil!");
         openAdminPanel();
       } else {
         showToast("Username atau Password Admin salah!");
@@ -1645,7 +1965,7 @@
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => {
       sessionStorage.removeItem("c2u_admin_auth");
-      showToast("Berhasil logout dari Admin.");
+      showToast("Berhasil logout dari Agents Admin.");
       showPublicHome();
     });
 
@@ -1654,11 +1974,35 @@
       showToast("Data diperbarui!");
     });
 
+    document.getElementById("saveAdminSettingsBtn").addEventListener("click", () => {
+      const nextCfg = {
+        captchaEnabled: document.getElementById("adminCaptchaToggle").checked,
+        adsEnabled: document.getElementById("adminAdsToggle").checked,
+        turnstileSiteKey: document.getElementById("adminTurnstileKeyInput").value.trim(),
+        adBannerCode: document.getElementById("adminAdBannerInput").value
+      };
+      localStorage.setItem("c2u_runtime_cfg", JSON.stringify(nextCfg));
+
+      document.getElementById("genTurnstileWidget").innerHTML = "";
+      delete document.getElementById("genTurnstileWidget").dataset.rendered;
+      document.getElementById("unlockTurnstileWidget").innerHTML = "";
+      delete document.getElementById("unlockTurnstileWidget").dataset.rendered;
+
+      applyAdsAndCaptchaUI();
+      showToast("Pengaturan Captcha & Iklan Adsterra disimpan!");
+    });
+
     document.getElementById("adminSearchInput").addEventListener("input", (e) => {
       renderAdminLinks(e.target.value.trim().toLowerCase());
     });
 
     async function loadAdminDashboard() {
+      const cfg = getRuntimeConfig();
+      document.getElementById("adminCaptchaToggle").checked = cfg.captchaEnabled;
+      document.getElementById("adminAdsToggle").checked = cfg.adsEnabled;
+      document.getElementById("adminTurnstileKeyInput").value = cfg.turnstileSiteKey || "";
+      document.getElementById("adminAdBannerInput").value = cfg.adBannerCode || "";
+
       document.getElementById("statStorageMode").textContent = hasCloudDb() ? "Cloud Online" : "Lokal Browser";
       cachedAdminLinks = await getAllLinks();
 
@@ -1743,11 +2087,10 @@
       });
     }
 
-    // =========================================================================
-    // ROUTER HALAMAN UNLOCK & HASH ADMIN
-    // =========================================================================
     async function initRouter() {
-      if (window.location.hash === "#admin") {
+      applyAdsAndCaptchaUI();
+
+      if (window.location.hash === "#agentsadmin") {
         openAdminPanel();
         return;
       }
@@ -1763,6 +2106,7 @@
 
       hideAllViews();
       document.getElementById("unlockView").style.display = "block";
+      applyAdsAndCaptchaUI();
 
       const tasksContainer = document.getElementById("unlockTasksContainer");
       const progressText = document.getElementById("progressText");
@@ -1772,16 +2116,25 @@
       const total = tasks.length;
       const completedSet = new Set();
 
-      function updateProgress() {
+      function syncUnlockButton() {
+        const cfg = getRuntimeConfig();
+        const tasksDone = completedSet.size === total;
+        const captchaOk = !cfg.captchaEnabled || unlockCaptchaVerified;
+
         progressText.textContent = `unlock progress ${completedSet.size}/${total}`;
-        if (completedSet.size === total) {
+        if (tasksDone && captchaOk) {
           finalUnlockBtn.disabled = false;
           finalUnlockBtn.classList.add("ready");
           finalLockIcon.className = "fa-solid fa-unlock";
+        } else {
+          finalUnlockBtn.disabled = true;
+          finalUnlockBtn.classList.remove("ready");
+          finalLockIcon.className = "fa-solid fa-lock";
         }
       }
 
-      updateProgress();
+      window.__c2uSyncUnlockBtn = syncUnlockButton;
+      syncUnlockButton();
 
       tasks.forEach((task, idx) => {
         const btn = document.createElement("button");
@@ -1801,7 +2154,7 @@
             completedSet.add(idx);
             btn.classList.add("completed");
             statusIcon.className = "fa-solid fa-circle-check status-icon";
-            updateProgress();
+            syncUnlockButton();
           }, 3000);
         });
 
@@ -1809,7 +2162,8 @@
       });
 
       finalUnlockBtn.addEventListener("click", async () => {
-        if (completedSet.size === total && destUrl) {
+        const cfg = getRuntimeConfig();
+        if (completedSet.size === total && (!cfg.captchaEnabled || unlockCaptchaVerified) && destUrl) {
           await incrementLinkClicks(pathSlug, linkData);
           window.location.href = destUrl;
         }
@@ -1819,4 +2173,4 @@
     initRouter();
   </script>
 </body>
-</html>
+  </html>

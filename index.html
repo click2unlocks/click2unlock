@@ -350,33 +350,11 @@
       outline: none;
     }
 
-    .captcha-wrapper {
-      background: var(--surface-2);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .fallback-captcha-box {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     .captcha-check-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 16px;
+      padding: 12px 16px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--surface);
@@ -385,6 +363,8 @@
       font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.2s;
+      width: 100%;
+      justify-content: center;
     }
 
     .captcha-check-btn.verified {
@@ -406,6 +386,48 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+    }
+
+    .annoying-banner-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 260;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .annoying-banner-overlay.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .annoying-banner-box {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px 16px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .annoying-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .ad-label {
@@ -620,7 +642,7 @@
       background: var(--surface);
     }
 
-    textarea.form-control { min-height: 120px; resize: vertical; }
+    textarea.form-control { min-height: 96px; resize: vertical; }
 
     .unlock-box { text-align: center; }
     .task-list { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
@@ -835,9 +857,9 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(4px);
-      z-index: 200;
+      z-index: 220;
       place-items: center;
       padding: 20px;
     }
@@ -1108,19 +1130,6 @@
             </div>
           </div>
 
-          <div class="captcha-wrapper" id="genCaptchaWrapper">
-            <div id="genTurnstileWidget"></div>
-            <div class="fallback-captcha-box" id="genFallbackCaptcha">
-              <button type="button" class="captcha-check-btn" id="genFallbackBtn">
-                <i class="fa-regular fa-square" id="genFallbackIcon"></i>
-                <span>Saya bukan robot (Verifikasi Captcha)</span>
-              </button>
-              <span style="font-size: 0.78rem; color: var(--text-muted);">
-                Isi TURNSTILE_SITE_KEY di env.js untuk mode Cloudflare penuh
-              </span>
-            </div>
-          </div>
-
           <button type="submit" class="btn-primary" id="generateSubmitBtn">
             <i class="fa-solid fa-rocket"></i> Generate Link
           </button>
@@ -1128,9 +1137,16 @@
       </div>
 
       <div class="ad-slot-card" id="homeBannerAdSlot">
-        <div class="ad-label">Advertisement</div>
+        <div class="ad-label">Banner 320x50</div>
         <div id="homeBannerAdContainer">
-          <p class="ad-placeholder-note">Slot Iklan Adsterra siap — isi ADSTERRA_BANNER_CODE di env.js atau menu Agents Admin.</p>
+          <p class="ad-placeholder-note">Slot Banner 320x50 siap — tambahkan di Dashboard Admin (#agentsadmin).</p>
+        </div>
+      </div>
+
+      <div class="ad-slot-card" id="homeNativeAdSlot">
+        <div class="ad-label">Native Banner</div>
+        <div id="homeNativeAdContainer">
+          <p class="ad-placeholder-note">Slot Native Banner siap — tambahkan di Dashboard Admin (#agentsadmin).</p>
         </div>
       </div>
 
@@ -1242,20 +1258,9 @@
         </div>
 
         <h1 class="hero-title">Unlock Link</h1>
-        <p class="hero-sub">Selesaikan semua tugas dan verifikasi captcha di bawah ini untuk membuka tombol tujuan.</p>
+        <p class="hero-sub">Selesaikan semua tugas di bawah ini untuk membuka tombol tujuan.</p>
 
         <div class="task-list" id="unlockTasksContainer"></div>
-
-        <div class="captcha-wrapper" id="unlockCaptchaWrapper">
-          <div id="unlockTurnstileWidget"></div>
-          <div class="fallback-captcha-box" id="unlockFallbackCaptcha">
-            <button type="button" class="captcha-check-btn" id="unlockFallbackBtn">
-              <i class="fa-regular fa-square" id="unlockFallbackIcon"></i>
-              <span>Verifikasi Captcha Manusia</span>
-            </button>
-            <span style="font-size: 0.78rem; color: var(--text-muted);">Anti-Bot Verification</span>
-          </div>
-        </div>
 
         <div class="progress-text" id="progressText">unlock progress 0/1</div>
 
@@ -1267,9 +1272,16 @@
       </div>
 
       <div class="ad-slot-card" id="unlockBannerAdSlot">
-        <div class="ad-label">Sponsored Link</div>
+        <div class="ad-label">Banner 320x50</div>
         <div id="unlockBannerAdContainer">
-          <p class="ad-placeholder-note">Slot Iklan Adsterra di halaman Unlock Link.</p>
+          <p class="ad-placeholder-note">Slot Banner 320x50 di halaman Unlock Link.</p>
+        </div>
+      </div>
+
+      <div class="ad-slot-card" id="unlockNativeAdSlot">
+        <div class="ad-label">Native Banner</div>
+        <div id="unlockNativeAdContainer">
+          <p class="ad-placeholder-note">Slot Native Banner di halaman Unlock Link.</p>
         </div>
       </div>
     </div>
@@ -1280,7 +1292,7 @@
           <i class="fa-solid fa-shield-halved"></i> Restricted Area - LêntzxGovñ
         </div>
         <h1 class="hero-title">Agents Admin Login</h1>
-        <p class="hero-sub">Masukkan username dan password admin untuk melihat daftar link, captcha, dan iklan Adsterra.</p>
+        <p class="hero-sub">Masukkan username dan password admin untuk melihat daftar link, captcha, dan unit iklan Adsterra.</p>
 
         <form id="adminLoginForm" novalidate>
           <input type="text" class="form-control" id="adminUsernameInput" placeholder="Username Admin" autocomplete="username" />
@@ -1333,11 +1345,11 @@
 
         <div class="admin-section-box">
           <div class="admin-section-title">
-            <i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Pengaturan Captcha & Iklan Adsterra
+            <i class="fa-solid fa-sliders" style="color: var(--primary);"></i> Tambah & Atur Captcha + Unit Iklan Adsterra
           </div>
 
           <div class="toggle-row">
-            <span>Aktifkan Captcha (Generator & Unlock)</span>
+            <span>Captcha saat Refresh Web</span>
             <label class="switch">
               <input type="checkbox" id="adminCaptchaToggle">
               <span class="slider"></span>
@@ -1345,25 +1357,48 @@
           </div>
 
           <div class="toggle-row">
-            <span>Aktifkan Slot Iklan Adsterra</span>
+            <span>Aktifkan Semua Iklan Adsterra</span>
             <label class="switch">
               <input type="checkbox" id="adminAdsToggle">
               <span class="slider"></span>
             </label>
           </div>
 
-          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
-            Cloudflare Turnstile Site Key (Gratis)
-          </label>
-          <input type="text" class="form-control" id="adminTurnstileKeyInput" placeholder="Contoh: 0x4AAAAAAA..." />
+          <div class="toggle-row">
+            <span>Banner Iklan Mengganggu (Floating Overlay)</span>
+            <label class="switch">
+              <input type="checkbox" id="adminAnnoyingBannerToggle">
+              <span class="slider"></span>
+            </label>
+          </div>
 
           <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
-            Kode Script Banner Adsterra (HTML / Script)
+            Cloudflare Turnstile Site Key (Captcha Refresh)
           </label>
-          <textarea class="form-control" id="adminAdBannerInput" placeholder="Tempel kode script Banner Adsterra di sini..."></textarea>
+          <input type="text" class="form-control" id="adminTurnstileKeyInput" placeholder="Tempel Turnstile Site Key..." />
+
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+            1. Smartlink / Direct Link URL (Klik Paksa 1x)
+          </label>
+          <input type="text" class="form-control" id="adminDirectLinkInput" placeholder="Tempel URL Smartlink Adsterra..." />
+
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+            2. Kode Script Banner 320x50 (320x50_1)
+          </label>
+          <textarea class="form-control" id="adminAdBannerInput" placeholder="Tempel kode script Banner 320x50..."></textarea>
+
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+            3. Kode Script Native Banner (NativeBanner_1)
+          </label>
+          <textarea class="form-control" id="adminNativeBannerInput" placeholder="Tempel kode script Native Banner..."></textarea>
+
+          <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+            4. Kode Script Social Bar (SocialBar_1)
+          </label>
+          <textarea class="form-control" id="adminSocialBarInput" placeholder="Tempel kode script Social Bar..."></textarea>
 
           <button type="button" class="btn-primary" id="saveAdminSettingsBtn">
-            <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan Captcha & Iklan
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Semua Pengaturan ke Dashboard
           </button>
         </div>
 
@@ -1397,6 +1432,37 @@
         <button type="button" class="btn-reset" id="newUrlBtn">
           <i class="fa-solid fa-rotate-right"></i> Buat Baru
         </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="refreshCaptchaModal">
+    <div class="modal-box" style="text-align: center;">
+      <div class="modal-header">
+        <h3>Verifikasi Refresh Web</h3>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+        Selesaikan captcha setelah halaman dimuat/di-refresh untuk melanjutkan.
+      </p>
+      <div id="refreshTurnstileWidget" style="display:flex; justify-content:center; margin-bottom:14px;"></div>
+      <div id="refreshFallbackBox" style="margin-bottom:14px;">
+        <button type="button" class="captcha-check-btn" id="refreshFallbackBtn">
+          <i class="fa-regular fa-square" id="refreshFallbackIcon"></i>
+          <span>Saya bukan robot (Verifikasi Captcha)</span>
+        </button>
+      </div>
+      <button type="button" class="btn-primary" id="confirmRefreshCaptchaBtn">
+        <i class="fa-solid fa-check"></i> Lanjutkan ke Web
+      </button>
+    </div>
+  </div>
+
+  <div class="annoying-banner-overlay" id="annoyingBannerOverlay">
+    <div class="annoying-banner-box">
+      <button type="button" class="annoying-close-btn" id="closeAnnoyingBannerBtn">Tutup Iklan</button>
+      <div class="ad-label" style="margin-bottom:8px;">Sponsored Banner</div>
+      <div id="annoyingBannerContainer">
+        <p class="ad-placeholder-note">Banner iklan mengganggu aktif — tambahkan unit iklan di Dashboard Admin (#agentsadmin).</p>
       </div>
     </div>
   </div>
@@ -1453,7 +1519,10 @@
       TURNSTILE_SITE_KEY: ENV.TURNSTILE_SITE_KEY || "",
       CAPTCHA_ENABLED: ENV.CAPTCHA_ENABLED !== false,
       ADS_ENABLED: ENV.ADS_ENABLED !== false,
+      ANNOYING_BANNER_ENABLED: ENV.ANNOYING_BANNER_ENABLED !== false,
+      ADSTERRA_DIRECT_LINK: ENV.ADSTERRA_DIRECT_LINK || "",
       ADSTERRA_BANNER_CODE: ENV.ADSTERRA_BANNER_CODE || "",
+      ADSTERRA_NATIVE_BANNER_CODE: ENV.ADSTERRA_NATIVE_BANNER_CODE || "",
       ADSTERRA_SOCIAL_BAR_CODE: ENV.ADSTERRA_SOCIAL_BAR_CODE || ""
     };
 
@@ -1483,15 +1552,23 @@
         return {
           captchaEnabled: typeof saved.captchaEnabled === "boolean" ? saved.captchaEnabled : CONFIG.CAPTCHA_ENABLED,
           adsEnabled: typeof saved.adsEnabled === "boolean" ? saved.adsEnabled : CONFIG.ADS_ENABLED,
+          annoyingBannerEnabled: typeof saved.annoyingBannerEnabled === "boolean" ? saved.annoyingBannerEnabled : CONFIG.ANNOYING_BANNER_ENABLED,
           turnstileSiteKey: typeof saved.turnstileSiteKey === "string" ? saved.turnstileSiteKey : CONFIG.TURNSTILE_SITE_KEY,
-          adBannerCode: typeof saved.adBannerCode === "string" ? saved.adBannerCode : CONFIG.ADSTERRA_BANNER_CODE
+          directLink: typeof saved.directLink === "string" ? saved.directLink : CONFIG.ADSTERRA_DIRECT_LINK,
+          adBannerCode: typeof saved.adBannerCode === "string" ? saved.adBannerCode : CONFIG.ADSTERRA_BANNER_CODE,
+          nativeBannerCode: typeof saved.nativeBannerCode === "string" ? saved.nativeBannerCode : CONFIG.ADSTERRA_NATIVE_BANNER_CODE,
+          socialBarCode: typeof saved.socialBarCode === "string" ? saved.socialBarCode : CONFIG.ADSTERRA_SOCIAL_BAR_CODE
         };
       } catch (e) {
         return {
           captchaEnabled: CONFIG.CAPTCHA_ENABLED,
           adsEnabled: CONFIG.ADS_ENABLED,
+          annoyingBannerEnabled: CONFIG.ANNOYING_BANNER_ENABLED,
           turnstileSiteKey: CONFIG.TURNSTILE_SITE_KEY,
-          adBannerCode: CONFIG.ADSTERRA_BANNER_CODE
+          directLink: CONFIG.ADSTERRA_DIRECT_LINK,
+          adBannerCode: CONFIG.ADSTERRA_BANNER_CODE,
+          nativeBannerCode: CONFIG.ADSTERRA_NATIVE_BANNER_CODE,
+          socialBarCode: CONFIG.ADSTERRA_SOCIAL_BAR_CODE
         };
       }
     }
@@ -1516,108 +1593,141 @@
       });
     }
 
-    let genCaptchaVerified = false;
-    let unlockCaptchaVerified = false;
+    let refreshCaptchaVerified = false;
 
-    function applyAdsAndCaptchaUI() {
+    function triggerRefreshCaptcha() {
       const cfg = getRuntimeConfig();
+      if (!cfg.captchaEnabled) return;
+      if (window.location.hash === "#agentsadmin") return;
 
+      refreshCaptchaVerified = false;
+      const modal = document.getElementById("refreshCaptchaModal");
+      const fallbackBox = document.getElementById("refreshFallbackBox");
+      const btn = document.getElementById("refreshFallbackBtn");
+      const icon = document.getElementById("refreshFallbackIcon");
+      const widget = document.getElementById("refreshTurnstileWidget");
+
+      if (btn && icon) {
+        btn.classList.remove("verified");
+        icon.className = "fa-regular fa-square";
+      }
+
+      if (cfg.turnstileSiteKey && cfg.turnstileSiteKey.trim() && window.turnstile) {
+        fallbackBox.style.display = "none";
+        widget.innerHTML = "";
+        try {
+          window.turnstile.render("#refreshTurnstileWidget", {
+            sitekey: cfg.turnstileSiteKey.trim(),
+            callback: function () { refreshCaptchaVerified = true; },
+            "expired-callback": function () { refreshCaptchaVerified = false; }
+          });
+        } catch (e) {
+          fallbackBox.style.display = "block";
+        }
+      } else {
+        fallbackBox.style.display = "block";
+      }
+
+      modal.classList.add("show");
+    }
+
+    document.getElementById("refreshFallbackBtn").addEventListener("click", () => {
+      refreshCaptchaVerified = !refreshCaptchaVerified;
+      const btn = document.getElementById("refreshFallbackBtn");
+      const icon = document.getElementById("refreshFallbackIcon");
+      btn.classList.toggle("verified", refreshCaptchaVerified);
+      icon.className = refreshCaptchaVerified ? "fa-solid fa-square-check" : "fa-regular fa-square";
+    });
+
+    document.getElementById("confirmRefreshCaptchaBtn").addEventListener("click", () => {
+      if (!refreshCaptchaVerified) {
+        showToast("Selesaikan captcha terlebih dahulu!");
+        return;
+      }
+      document.getElementById("refreshCaptchaModal").classList.remove("show");
+      showAnnoyingBannerIfEnabled();
+    });
+
+    function showAnnoyingBannerIfEnabled() {
+      const cfg = getRuntimeConfig();
+      const overlay = document.getElementById("annoyingBannerOverlay");
+      const container = document.getElementById("annoyingBannerContainer");
+      if (window.location.hash === "#agentsadmin") return;
+
+      if (cfg.adsEnabled && cfg.annoyingBannerEnabled) {
+        const chosenBanner = cfg.adBannerCode || cfg.nativeBannerCode || "";
+        if (chosenBanner && chosenBanner.trim()) {
+          injectHtmlWithScripts(container, chosenBanner);
+        } else {
+          container.innerHTML = `<p class="ad-placeholder-note">Banner iklan mengganggu aktif — tambahkan unit iklan di Dashboard Admin (#agentsadmin).</p>`;
+        }
+        overlay.classList.add("show");
+      }
+    }
+
+    document.getElementById("closeAnnoyingBannerBtn").addEventListener("click", () => {
+      document.getElementById("annoyingBannerOverlay").classList.remove("show");
+    });
+
+    function getForcedAdUrl(fallbackUrl) {
+      const cfg = getRuntimeConfig();
+      if (cfg.directLink && cfg.directLink.trim()) {
+        return normalizeUrl(cfg.directLink.trim());
+      }
+      return fallbackUrl || "https://www.effectivegatecpm.com";
+    }
+
+    function applyAdsUI() {
+      const cfg = getRuntimeConfig();
       const homeSlot = document.getElementById("homeBannerAdSlot");
       const unlockSlot = document.getElementById("unlockBannerAdSlot");
       const homeContainer = document.getElementById("homeBannerAdContainer");
       const unlockContainer = document.getElementById("unlockBannerAdContainer");
 
+      const homeNativeSlot = document.getElementById("homeNativeAdSlot");
+      const unlockNativeSlot = document.getElementById("unlockNativeAdSlot");
+      const homeNativeContainer = document.getElementById("homeNativeAdContainer");
+      const unlockNativeContainer = document.getElementById("unlockNativeAdContainer");
+
+      const socialBarContainer = document.getElementById("adsterraSocialBarContainer");
+
       if (!cfg.adsEnabled) {
         if (homeSlot) homeSlot.style.display = "none";
         if (unlockSlot) unlockSlot.style.display = "none";
-      } else {
-        if (homeSlot) homeSlot.style.display = "flex";
-        if (unlockSlot) unlockSlot.style.display = "flex";
-        if (cfg.adBannerCode && cfg.adBannerCode.trim()) {
-          injectHtmlWithScripts(homeContainer, cfg.adBannerCode);
-          injectHtmlWithScripts(unlockContainer, cfg.adBannerCode);
-        } else if (homeContainer && unlockContainer) {
-          homeContainer.innerHTML = `<p class="ad-placeholder-note">Slot Iklan Adsterra siap — isi ADSTERRA_BANNER_CODE di env.js atau menu Agents Admin.</p>`;
-          unlockContainer.innerHTML = `<p class="ad-placeholder-note">Slot Iklan Adsterra siap di halaman Unlock Link.</p>`;
-        }
-      }
-
-      const genCapWrapper = document.getElementById("genCaptchaWrapper");
-      const unlockCapWrapper = document.getElementById("unlockCaptchaWrapper");
-      const genFallback = document.getElementById("genFallbackCaptcha");
-      const unlockFallback = document.getElementById("unlockFallbackCaptcha");
-      const genWidget = document.getElementById("genTurnstileWidget");
-      const unlockWidget = document.getElementById("unlockTurnstileWidget");
-
-      if (!cfg.captchaEnabled) {
-        genCaptchaVerified = true;
-        unlockCaptchaVerified = true;
-        if (genCapWrapper) genCapWrapper.style.display = "none";
-        if (unlockCapWrapper) unlockCapWrapper.style.display = "none";
+        if (homeNativeSlot) homeNativeSlot.style.display = "none";
+        if (unlockNativeSlot) unlockNativeSlot.style.display = "none";
+        if (socialBarContainer) socialBarContainer.innerHTML = "";
+        document.getElementById("annoyingBannerOverlay").classList.remove("show");
         return;
       }
 
-      if (genCapWrapper) genCapWrapper.style.display = "flex";
-      if (unlockCapWrapper) unlockCapWrapper.style.display = "flex";
-
-      if (cfg.turnstileSiteKey && cfg.turnstileSiteKey.trim() && window.turnstile) {
-        if (genFallback) genFallback.style.display = "none";
-        if (unlockFallback) unlockFallback.style.display = "none";
-        genCaptchaVerified = false;
-        unlockCaptchaVerified = false;
-
-        try {
-          if (genWidget && !genWidget.dataset.rendered) {
-            genWidget.dataset.rendered = "1";
-            window.turnstile.render("#genTurnstileWidget", {
-              sitekey: cfg.turnstileSiteKey.trim(),
-              callback: function () { genCaptchaVerified = true; },
-              "expired-callback": function () { genCaptchaVerified = false; }
-            });
-          }
-          if (unlockWidget && !unlockWidget.dataset.rendered) {
-            unlockWidget.dataset.rendered = "1";
-            window.turnstile.render("#unlockTurnstileWidget", {
-              sitekey: cfg.turnstileSiteKey.trim(),
-              callback: function () {
-                unlockCaptchaVerified = true;
-                if (typeof window.__c2uSyncUnlockBtn === "function") window.__c2uSyncUnlockBtn();
-              },
-              "expired-callback": function () {
-                unlockCaptchaVerified = false;
-                if (typeof window.__c2uSyncUnlockBtn === "function") window.__c2uSyncUnlockBtn();
-              }
-            });
-          }
-        } catch (e) {
-          if (genFallback) genFallback.style.display = "flex";
-          if (unlockFallback) unlockFallback.style.display = "flex";
-        }
-      } else {
-        if (genFallback) genFallback.style.display = "flex";
-        if (unlockFallback) unlockFallback.style.display = "flex";
+      if (homeSlot) homeSlot.style.display = "flex";
+      if (unlockSlot) unlockSlot.style.display = "flex";
+      if (cfg.adBannerCode && cfg.adBannerCode.trim()) {
+        injectHtmlWithScripts(homeContainer, cfg.adBannerCode);
+        injectHtmlWithScripts(unlockContainer, cfg.adBannerCode);
+      } else if (homeContainer && unlockContainer) {
+        homeContainer.innerHTML = `<p class="ad-placeholder-note">Slot Banner 320x50 siap — tambahkan di Dashboard Admin (#agentsadmin).</p>`;
+        unlockContainer.innerHTML = `<p class="ad-placeholder-note">Slot Banner 320x50 di halaman Unlock Link.</p>`;
       }
-    }
 
-    document.getElementById("genFallbackBtn").addEventListener("click", () => {
-      genCaptchaVerified = !genCaptchaVerified;
-      const btn = document.getElementById("genFallbackBtn");
-      const icon = document.getElementById("genFallbackIcon");
-      btn.classList.toggle("verified", genCaptchaVerified);
-      icon.className = genCaptchaVerified ? "fa-solid fa-square-check" : "fa-regular fa-square";
-    });
+      if (homeNativeSlot) homeNativeSlot.style.display = "flex";
+      if (unlockNativeSlot) unlockNativeSlot.style.display = "flex";
+      if (cfg.nativeBannerCode && cfg.nativeBannerCode.trim()) {
+        injectHtmlWithScripts(homeNativeContainer, cfg.nativeBannerCode);
+        injectHtmlWithScripts(unlockNativeContainer, cfg.nativeBannerCode);
+      } else if (homeNativeContainer && unlockNativeContainer) {
+        homeNativeContainer.innerHTML = `<p class="ad-placeholder-note">Slot Native Banner siap — tambahkan di Dashboard Admin (#agentsadmin).</p>`;
+        unlockNativeContainer.innerHTML = `<p class="ad-placeholder-note">Slot Native Banner di halaman Unlock Link.</p>`;
+      }
 
-    document.getElementById("unlockFallbackBtn").addEventListener("click", () => {
-      unlockCaptchaVerified = !unlockCaptchaVerified;
-      const btn = document.getElementById("unlockFallbackBtn");
-      const icon = document.getElementById("unlockFallbackIcon");
-      btn.classList.toggle("verified", unlockCaptchaVerified);
-      icon.className = unlockCaptchaVerified ? "fa-solid fa-square-check" : "fa-regular fa-square";
-      if (typeof window.__c2uSyncUnlockBtn === "function") window.__c2uSyncUnlockBtn();
-    });
-
-    if (CONFIG.ADS_ENABLED && CONFIG.ADSTERRA_SOCIAL_BAR_CODE && CONFIG.ADSTERRA_SOCIAL_BAR_CODE.trim()) {
-      injectHtmlWithScripts(document.getElementById("adsterraSocialBarContainer"), CONFIG.ADSTERRA_SOCIAL_BAR_CODE);
+      if (socialBarContainer) {
+        if (cfg.socialBarCode && cfg.socialBarCode.trim()) {
+          injectHtmlWithScripts(socialBarContainer, cfg.socialBarCode);
+        } else {
+          socialBarContainer.innerHTML = "";
+        }
+      }
     }
 
     function hideAllViews() {
@@ -1633,11 +1743,14 @@
       if (window.location.hash === "#agentsadmin") {
         history.replaceState(null, "", window.location.pathname);
       }
-      applyAdsAndCaptchaUI();
+      applyAdsUI();
+      showAnnoyingBannerIfEnabled();
     }
 
     function openAdminPanel() {
       hideAllViews();
+      document.getElementById("refreshCaptchaModal").classList.remove("show");
+      document.getElementById("annoyingBannerOverlay").classList.remove("show");
       if (window.location.hash !== "#agentsadmin") {
         history.replaceState(null, "", window.location.pathname + "#agentsadmin");
       }
@@ -1830,12 +1943,6 @@
     generateForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const cfg = getRuntimeConfig();
-      if (cfg.captchaEnabled && !genCaptchaVerified) {
-        showToast("Selesaikan verifikasi captcha terlebih dahulu!");
-        return;
-      }
-
       const tasks = [];
       dynamicInputs.querySelectorAll(".input-group").forEach(group => {
         const type = group.dataset.field;
@@ -1881,16 +1988,6 @@
     document.getElementById("newUrlBtn").addEventListener("click", () => {
       resultModal.classList.remove("show");
       generateForm.reset();
-      genCaptchaVerified = false;
-      const btn = document.getElementById("genFallbackBtn");
-      const icon = document.getElementById("genFallbackIcon");
-      if (btn && icon) {
-        btn.classList.remove("verified");
-        icon.className = "fa-regular fa-square";
-      }
-      if (window.turnstile && document.getElementById("genTurnstileWidget").dataset.rendered) {
-        try { window.turnstile.reset("#genTurnstileWidget"); } catch (e) {}
-      }
     });
 
     const telegramContactForm = document.getElementById("telegramContactForm");
@@ -1978,18 +2075,16 @@
       const nextCfg = {
         captchaEnabled: document.getElementById("adminCaptchaToggle").checked,
         adsEnabled: document.getElementById("adminAdsToggle").checked,
+        annoyingBannerEnabled: document.getElementById("adminAnnoyingBannerToggle").checked,
         turnstileSiteKey: document.getElementById("adminTurnstileKeyInput").value.trim(),
-        adBannerCode: document.getElementById("adminAdBannerInput").value
+        directLink: document.getElementById("adminDirectLinkInput").value.trim(),
+        adBannerCode: document.getElementById("adminAdBannerInput").value,
+        nativeBannerCode: document.getElementById("adminNativeBannerInput").value,
+        socialBarCode: document.getElementById("adminSocialBarInput").value
       };
       localStorage.setItem("c2u_runtime_cfg", JSON.stringify(nextCfg));
-
-      document.getElementById("genTurnstileWidget").innerHTML = "";
-      delete document.getElementById("genTurnstileWidget").dataset.rendered;
-      document.getElementById("unlockTurnstileWidget").innerHTML = "";
-      delete document.getElementById("unlockTurnstileWidget").dataset.rendered;
-
-      applyAdsAndCaptchaUI();
-      showToast("Pengaturan Captcha & Iklan Adsterra disimpan!");
+      applyAdsUI();
+      showToast("Semua pengaturan Captcha & unit iklan Adsterra disimpan!");
     });
 
     document.getElementById("adminSearchInput").addEventListener("input", (e) => {
@@ -2000,8 +2095,12 @@
       const cfg = getRuntimeConfig();
       document.getElementById("adminCaptchaToggle").checked = cfg.captchaEnabled;
       document.getElementById("adminAdsToggle").checked = cfg.adsEnabled;
+      document.getElementById("adminAnnoyingBannerToggle").checked = cfg.annoyingBannerEnabled;
       document.getElementById("adminTurnstileKeyInput").value = cfg.turnstileSiteKey || "";
+      document.getElementById("adminDirectLinkInput").value = cfg.directLink || "";
       document.getElementById("adminAdBannerInput").value = cfg.adBannerCode || "";
+      document.getElementById("adminNativeBannerInput").value = cfg.nativeBannerCode || "";
+      document.getElementById("adminSocialBarInput").value = cfg.socialBarCode || "";
 
       document.getElementById("statStorageMode").textContent = hasCloudDb() ? "Cloud Online" : "Lokal Browser";
       cachedAdminLinks = await getAllLinks();
@@ -2088,7 +2187,7 @@
     }
 
     async function initRouter() {
-      applyAdsAndCaptchaUI();
+      applyAdsUI();
 
       if (window.location.hash === "#agentsadmin") {
         openAdminPanel();
@@ -2096,17 +2195,27 @@
       }
 
       const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, "");
-      if (!pathSlug || pathSlug === "index.html") return;
+      if (!pathSlug || pathSlug === "index.html") {
+        triggerRefreshCaptcha();
+        showAnnoyingBannerIfEnabled();
+        return;
+      }
 
       const linkData = await getLinkData(pathSlug);
-      if (!linkData || (!linkData.t && !linkData.d)) return;
+      if (!linkData || (!linkData.t && !linkData.d)) {
+        triggerRefreshCaptcha();
+        showAnnoyingBannerIfEnabled();
+        return;
+      }
 
       const tasks = Array.isArray(linkData.t) ? linkData.t : [];
       const destUrl = linkData.d || "";
 
       hideAllViews();
       document.getElementById("unlockView").style.display = "block";
-      applyAdsAndCaptchaUI();
+      applyAdsUI();
+      triggerRefreshCaptcha();
+      showAnnoyingBannerIfEnabled();
 
       const tasksContainer = document.getElementById("unlockTasksContainer");
       const progressText = document.getElementById("progressText");
@@ -2115,26 +2224,19 @@
 
       const total = tasks.length;
       const completedSet = new Set();
+      const taskAdForced = new Set();
+      let finalUnlockAdForced = false;
 
-      function syncUnlockButton() {
-        const cfg = getRuntimeConfig();
-        const tasksDone = completedSet.size === total;
-        const captchaOk = !cfg.captchaEnabled || unlockCaptchaVerified;
-
+      function updateProgress() {
         progressText.textContent = `unlock progress ${completedSet.size}/${total}`;
-        if (tasksDone && captchaOk) {
+        if (completedSet.size === total) {
           finalUnlockBtn.disabled = false;
           finalUnlockBtn.classList.add("ready");
           finalLockIcon.className = "fa-solid fa-unlock";
-        } else {
-          finalUnlockBtn.disabled = true;
-          finalUnlockBtn.classList.remove("ready");
-          finalLockIcon.className = "fa-solid fa-lock";
         }
       }
 
-      window.__c2uSyncUnlockBtn = syncUnlockButton;
-      syncUnlockButton();
+      updateProgress();
 
       tasks.forEach((task, idx) => {
         const btn = document.createElement("button");
@@ -2146,6 +2248,14 @@
         `;
 
         btn.addEventListener("click", () => {
+          const cfg = getRuntimeConfig();
+          if (cfg.adsEnabled && !taskAdForced.has(idx)) {
+            taskAdForced.add(idx);
+            window.open(getForcedAdUrl(task.url), "_blank");
+            showToast("Klik sekali lagi setelah melihat iklan untuk menyelesaikan tugas!");
+            return;
+          }
+
           window.open(task.url, "_blank");
           const statusIcon = btn.querySelector(".status-icon");
           statusIcon.className = "fa-solid fa-spinner fa-spin status-icon";
@@ -2154,7 +2264,7 @@
             completedSet.add(idx);
             btn.classList.add("completed");
             statusIcon.className = "fa-solid fa-circle-check status-icon";
-            syncUnlockButton();
+            updateProgress();
           }, 3000);
         });
 
@@ -2162,8 +2272,15 @@
       });
 
       finalUnlockBtn.addEventListener("click", async () => {
-        const cfg = getRuntimeConfig();
-        if (completedSet.size === total && (!cfg.captchaEnabled || unlockCaptchaVerified) && destUrl) {
+        if (completedSet.size === total && destUrl) {
+          const cfg = getRuntimeConfig();
+          if (cfg.adsEnabled && !finalUnlockAdForced) {
+            finalUnlockAdForced = true;
+            window.open(getForcedAdUrl(destUrl), "_blank");
+            showToast("Klik Unlock Link sekali lagi untuk menuju link tujuan!");
+            return;
+          }
+
           await incrementLinkClicks(pathSlug, linkData);
           window.location.href = destUrl;
         }
@@ -2173,4 +2290,4 @@
     initRouter();
   </script>
 </body>
-  </html>
+</html>

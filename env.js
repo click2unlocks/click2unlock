@@ -1,5 +1,5 @@
 window.ENV_CONFIG = {
-  CUSTOM_DOMAIN: "https://click2unlocks.vercel.app",
+  CUSTOM_DOMAIN: "https://click2unlock.vercel.app",
   USE_CURRENT_ORIGIN: true,
   ADMIN_USERNAME: "lentzxgov",
   ADMIN_PASSWORD: "admin123",
@@ -9,6 +9,9 @@ window.ENV_CONFIG = {
   TURNSTILE_SITE_KEY: "0x4AAAAAAGr704zlXh2OKMwG",
   CAPTCHA_ENABLED: true,
   ADS_ENABLED: true,
+  ANNOYING_BANNER_ENABLED: true,
+  ADSTERRA_DIRECT_LINK: "",
   ADSTERRA_BANNER_CODE: "",
+  ADSTERRA_NATIVE_BANNER_CODE: "",
   ADSTERRA_SOCIAL_BAR_CODE: ""
 };

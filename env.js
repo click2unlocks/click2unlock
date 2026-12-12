@@ -1,5 +1,5 @@
 window.ENV_CONFIG = {
-  CUSTOM_DOMAIN: "https://click2unlock.vercel.app",
+  CUSTOM_DOMAIN: "https://click2unlocks.vercel.app",
   USE_CURRENT_ORIGIN: true,
   ADMIN_USERNAME: "lentzxgov",
   ADMIN_PASSWORD: "admin123",
